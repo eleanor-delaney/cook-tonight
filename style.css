@@ -99,6 +99,22 @@ button {
 
 .actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem; }
 
+/* Favorites */
+.tabs { display: flex; justify-content: center; gap: 0.5rem; margin-top: 1rem; }
+.tab { background: #f6e6d6; color: var(--ink); font-weight: 600; border-radius: 999px; }
+.tab.active { background: var(--accent); color: #fff; }
+#favs-title { margin: 0.25rem 0 0.75rem; }
+.favs-list { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.5rem; }
+.fav-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.6rem 0.75rem;
+}
+.fav-item .open { background: none; padding: 0; text-align: left; font-weight: 600; color: var(--ink); }
+.fav-item .open:hover { color: var(--accent-dark); text-decoration: underline; }
+.fav-item .remove { background: none; color: var(--muted); }
+.fav-item .remove:hover { color: var(--missing); }
+.save.saved { background: #fde0e0; color: var(--missing); }
+
 .hidden { display: none; }
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);
