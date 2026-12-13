@@ -1,12 +1,16 @@
 // The recipe "database" for the app. Each recipe lists:
 //   minutes      – total time to make it
 //   tags         – dietary labels used by the filters
+//   glutenSwaps  – (optional) how to make a recipe gluten-free:
+//                  { "ingredient in the list": "what to use instead" }.
+//                  Recipes tagged "gluten-free" don't need any swaps.
 //   ingredients  – main ingredients (salt, pepper and oil are assumed)
 //   steps        – short instructions
 const RECIPES = [
   {
     id: "egg-fried-rice", name: "Egg Fried Rice", minutes: 15,
     tags: ["vegetarian", "dairy-free"],
+    glutenSwaps: { "soy sauce": "tamari (gluten-free soy sauce)" },
     ingredients: ["rice", "egg", "frozen peas", "green onion", "soy sauce"],
     steps: [
       "Heat oil in a large pan over medium-high heat.",
@@ -18,6 +22,7 @@ const RECIPES = [
   {
     id: "quesadillas", name: "Cheesy Bean Quesadillas", minutes: 15,
     tags: ["vegetarian"],
+    glutenSwaps: { "tortilla": "corn tortillas" },
     ingredients: ["tortilla", "cheese", "black beans", "salsa"],
     steps: [
       "Mash the beans lightly with a fork.",
@@ -29,6 +34,7 @@ const RECIPES = [
   {
     id: "pesto-pasta", name: "Pesto Pasta with Tomatoes", minutes: 20,
     tags: ["vegetarian"],
+    glutenSwaps: { "pasta": "gluten-free pasta" },
     ingredients: ["pasta", "pesto", "tomato", "parmesan"],
     steps: [
       "Boil pasta in salted water until tender; save a splash of pasta water.",
@@ -40,6 +46,7 @@ const RECIPES = [
   {
     id: "chicken-stir-fry", name: "Chicken Veggie Stir-Fry", minutes: 25,
     tags: ["dairy-free"],
+    glutenSwaps: { "soy sauce": "tamari (gluten-free soy sauce)" },
     ingredients: ["chicken", "broccoli", "carrot", "soy sauce", "garlic", "rice"],
     steps: [
       "Start the rice cooking.",
@@ -51,6 +58,7 @@ const RECIPES = [
   {
     id: "tomato-soup-grilled-cheese", name: "Tomato Soup & Grilled Cheese", minutes: 25,
     tags: ["vegetarian"],
+    glutenSwaps: { "bread": "gluten-free bread" },
     ingredients: ["canned tomatoes", "onion", "bread", "cheese", "butter"],
     steps: [
       "Soften chopped onion in a pot, add canned tomatoes and a cup of water.",
@@ -62,6 +70,7 @@ const RECIPES = [
   {
     id: "breakfast-tacos", name: "Breakfast Tacos", minutes: 15,
     tags: ["vegetarian"],
+    glutenSwaps: { "tortilla": "corn tortillas" },
     ingredients: ["egg", "tortilla", "cheese", "potato", "salsa"],
     steps: [
       "Dice the potato small and pan-fry until crisp, about 8 minutes.",
@@ -72,7 +81,7 @@ const RECIPES = [
   },
   {
     id: "black-bean-chili", name: "Black Bean Chili", minutes: 40,
-    tags: ["vegetarian", "dairy-free"],
+    tags: ["vegetarian", "dairy-free", "gluten-free"],
     ingredients: ["black beans", "canned tomatoes", "onion", "bell pepper", "garlic", "chili powder"],
     steps: [
       "Cook chopped onion and bell pepper in oil until soft.",
@@ -84,6 +93,7 @@ const RECIPES = [
   {
     id: "sheet-pan-sausage", name: "Sheet-Pan Sausage & Veggies", minutes: 35,
     tags: ["dairy-free"],
+    glutenSwaps: { "sausage": "sausage labeled gluten-free" },
     ingredients: ["sausage", "potato", "bell pepper", "onion"],
     steps: [
       "Heat the oven to 425°F (220°C).",
@@ -95,6 +105,7 @@ const RECIPES = [
   {
     id: "mac-and-cheese", name: "Stovetop Mac & Cheese", minutes: 20,
     tags: ["vegetarian"],
+    glutenSwaps: { "pasta": "gluten-free pasta" },
     ingredients: ["pasta", "cheese", "milk", "butter"],
     steps: [
       "Boil pasta until just tender and drain.",
@@ -106,6 +117,7 @@ const RECIPES = [
   {
     id: "chicken-alfredo", name: "Chicken Alfredo", minutes: 30,
     tags: [],
+    glutenSwaps: { "pasta": "gluten-free pasta" },
     ingredients: ["pasta", "chicken", "cream", "parmesan", "garlic", "butter"],
     steps: [
       "Boil pasta. Meanwhile, season and cook the chicken in a pan; slice it.",
@@ -116,7 +128,7 @@ const RECIPES = [
   },
   {
     id: "veggie-omelet", name: "Veggie Omelet", minutes: 10,
-    tags: ["vegetarian"],
+    tags: ["vegetarian", "gluten-free"],
     ingredients: ["egg", "spinach", "cheese", "tomato"],
     steps: [
       "Beat the eggs with a pinch of salt.",
@@ -128,6 +140,7 @@ const RECIPES = [
   {
     id: "teriyaki-salmon", name: "Teriyaki Salmon Bowls", minutes: 25,
     tags: ["dairy-free"],
+    glutenSwaps: { "soy sauce": "tamari (gluten-free soy sauce)" },
     ingredients: ["salmon", "rice", "soy sauce", "honey", "cucumber"],
     steps: [
       "Start the rice cooking.",
@@ -139,6 +152,7 @@ const RECIPES = [
   {
     id: "peanut-noodles", name: "Cold Peanut Noodles", minutes: 15,
     tags: ["vegetarian", "dairy-free"],
+    glutenSwaps: { "noodles": "rice noodles", "soy sauce": "tamari (gluten-free soy sauce)" },
     ingredients: ["noodles", "peanut butter", "soy sauce", "cucumber", "carrot"],
     steps: [
       "Cook the noodles, then rinse under cold water.",
@@ -150,6 +164,7 @@ const RECIPES = [
   {
     id: "beef-tacos", name: "Ground Beef Tacos", minutes: 20,
     tags: ["dairy-free"],
+    glutenSwaps: { "tortilla": "corn tortillas" },
     ingredients: ["ground beef", "tortilla", "onion", "lettuce", "salsa", "chili powder"],
     steps: [
       "Brown the beef with chopped onion; drain the fat.",
@@ -161,6 +176,7 @@ const RECIPES = [
   {
     id: "chicken-noodle-soup", name: "Quick Chicken Noodle Soup", minutes: 40,
     tags: ["dairy-free"],
+    glutenSwaps: { "noodles": "rice noodles", "chicken broth": "chicken broth labeled gluten-free" },
     ingredients: ["chicken", "noodles", "carrot", "celery", "onion", "chicken broth"],
     steps: [
       "Soften chopped onion, carrot and celery in a pot with oil.",
@@ -171,7 +187,7 @@ const RECIPES = [
   },
   {
     id: "loaded-baked-potato", name: "Loaded Baked Potatoes", minutes: 60,
-    tags: ["vegetarian"],
+    tags: ["vegetarian", "gluten-free"],
     ingredients: ["potato", "cheese", "sour cream", "green onion", "butter"],
     steps: [
       "Heat the oven to 400°F (200°C). Prick the potatoes and rub with oil and salt.",
@@ -183,6 +199,7 @@ const RECIPES = [
   {
     id: "caprese-sandwich", name: "Caprese Sandwich", minutes: 10,
     tags: ["vegetarian"],
+    glutenSwaps: { "bread": "gluten-free bread" },
     ingredients: ["bread", "mozzarella", "tomato", "basil"],
     steps: [
       "Toast the bread if you like.",
@@ -193,7 +210,7 @@ const RECIPES = [
   },
   {
     id: "chickpea-curry", name: "Chickpea Coconut Curry", minutes: 30,
-    tags: ["vegetarian", "dairy-free"],
+    tags: ["vegetarian", "dairy-free", "gluten-free"],
     ingredients: ["chickpeas", "coconut milk", "onion", "curry powder", "spinach", "rice"],
     steps: [
       "Start the rice cooking.",
@@ -205,6 +222,7 @@ const RECIPES = [
   {
     id: "spaghetti-meat-sauce", name: "Spaghetti with Meat Sauce", minutes: 35,
     tags: ["dairy-free"],
+    glutenSwaps: { "pasta": "gluten-free pasta" },
     ingredients: ["pasta", "ground beef", "canned tomatoes", "onion", "garlic"],
     steps: [
       "Brown the beef with chopped onion and garlic.",
@@ -216,6 +234,7 @@ const RECIPES = [
   {
     id: "banana-pancakes", name: "Banana Pancakes", minutes: 20,
     tags: ["vegetarian"],
+    glutenSwaps: { "flour": "gluten-free flour blend" },
     ingredients: ["flour", "egg", "milk", "banana", "baking powder"],
     steps: [
       "Whisk flour and baking powder, then add egg and milk.",
