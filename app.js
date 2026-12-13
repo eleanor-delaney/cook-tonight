@@ -112,13 +112,21 @@ function showRecipe() {
     return `<li class="${cls}">${i}</li>`;
   }).join("");
 
+  const stepItems = recipe.steps.map(s => `<li>${s}</li>`).join("");
+
   resultBox.innerHTML = `
     <h2>${recipe.name}</h2>
     <p class="meta">⏱ ${recipe.minutes} minutes</p>
     ${note ? `<p class="note">${note}</p>` : ""}
     <h3>Ingredients</h3>
     <ul class="ing-list">${ingredientItems}</ul>
+    <h3>Steps</h3>
+    <ol class="steps">${stepItems}</ol>
+    <div class="actions">
+      <button id="again" class="secondary">🎲 Try another</button>
+    </div>
   `;
+  document.getElementById("again").addEventListener("click", showRecipe);
 }
 
 // ---- Wire up events ------------------------------------------------------
