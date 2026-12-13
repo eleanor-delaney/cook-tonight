@@ -200,16 +200,6 @@ function toggleFavorite(id) {
   }
   saveFavorites();
   updateFavCount();
-
-// Show the saved settings in the checkboxes, and save whenever they change.
-optVegetarian.checked = settings.vegetarian;
-optDairyFree.checked = settings["dairy-free"];
-optVegetarian.addEventListener("change", () => {
-  settings.vegetarian = optVegetarian.checked; saveSettings(); shownIds = [];
-});
-optDairyFree.addEventListener("change", () => {
-  settings["dairy-free"] = optDairyFree.checked; saveSettings(); shownIds = [];
-});
 }
 
 function updateFavCount() {
