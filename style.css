@@ -107,6 +107,12 @@ button {
 .hint { color: var(--muted); font-size: 0.85rem; margin: 0.5rem 0 0; }
 .badge { display: inline-block; background: #e3f3ea; color: var(--have); border-radius: 999px; padding: 0 0.5rem; font-size: 0.8rem; margin-left: 0.35rem; }
 
+/* Gluten-free swaps */
+.swap-box { background: #fff6dc; border: 1px solid #f1dfa6; border-radius: 10px; padding: 0.6rem 0.85rem; margin: 0 0 0.75rem; }
+.swap-box h3 { margin: 0 0 0.3rem; font-size: 1rem; }
+.swap-box ul { margin: 0; padding-left: 1.1rem; }
+.swap-box li { padding: 0.1rem 0; }
+
 /* Favorites */
 .tabs { display: flex; justify-content: center; gap: 0.5rem; margin-top: 1rem; }
 .tab { background: #f6e6d6; color: var(--ink); font-weight: 600; border-radius: 999px; }
