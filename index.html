@@ -25,6 +25,12 @@
         <option value="999">An hour or more</option>
       </select>
 
+      <label for="ingredient-input">What ingredients do you have?</label>
+      <form id="ingredient-form" class="ingredient-row">
+        <input id="ingredient-input" type="text" placeholder="e.g. eggs, rice, cheese" autocomplete="off">
+        <button type="submit" class="secondary">Add</button>
+      </form>
+      <ul id="chips" class="chips" aria-live="polite"></ul>
 
       <button id="pick" class="primary">What should we cook?</button>
     </section>
