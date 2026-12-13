@@ -4,6 +4,42 @@
 let myIngredients = [];
 let shownIds = [];
 
+// Favorites are saved in the browser's localStorage so they survive a
+// page reload. localStorage only stores text, so we save a JSON list of ids.
+const FAV_KEY = "cookTonight.favorites";
+let favorites = loadFavorites();
+
+function loadFavorites() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(FAV_KEY));
+    return Array.isArray(saved) ? saved : [];
+  } catch (e) {
+    return []; // storage blocked or broken: just start empty
+  }
+}
+
+function saveFavorites() {
+  try { localStorage.setItem(FAV_KEY, JSON.stringify(favorites)); } catch (e) { /* ignore */ }
+}
+
+// Dietary settings, also kept in localStorage. Each key matches a tag
+// in recipes.js, e.g. a recipe tagged "vegetarian" passes the vegetarian filter.
+const SETTINGS_KEY = "cookTonight.settings";
+let settings = loadSettings();
+
+function loadSettings() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY));
+    return { vegetarian: false, "dairy-free": false, ...saved };
+  } catch (e) {
+    return { vegetarian: false, "dairy-free": false };
+  }
+}
+
+function saveSettings() {
+  try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) { /* ignore */ }
+}
+
 // ---- Page elements ------------------------------------------------------
 const timeSelect = document.getElementById("time");
 const ingredientForm = document.getElementById("ingredient-form");
@@ -11,6 +47,16 @@ const ingredientInput = document.getElementById("ingredient-input");
 const chipList = document.getElementById("chips");
 const pickButton = document.getElementById("pick");
 const resultBox = document.getElementById("result");
+const cookView = document.getElementById("cook-view");
+const favsView = document.getElementById("favs-view");
+const favsList = document.getElementById("favs-list");
+const favsEmpty = document.getElementById("favs-empty");
+const favDetail = document.getElementById("fav-detail");
+const favCount = document.getElementById("fav-count");
+const navCook = document.getElementById("nav-cook");
+const navFavs = document.getElementById("nav-favs");
+const optVegetarian = document.getElementById("opt-vegetarian");
+const optDairyFree = document.getElementById("opt-dairy-free");
 
 // ---- Ingredient helpers --------------------------------------------------
 // Make "Eggs " and "egg" count as the same thing.
@@ -64,7 +110,12 @@ function renderChips() {
 // later features (like filters) can add rules in one place.
 function eligibleRecipes() {
   const maxMinutes = Number(timeSelect.value);
-  return RECIPES.filter(r => r.minutes <= maxMinutes);
+  // Which dietary options are switched on, e.g. ["vegetarian"]
+  const required = Object.keys(settings).filter(key => settings[key]);
+  return RECIPES.filter(r =>
+    r.minutes <= maxMinutes &&
+    required.every(tag => r.tags.includes(tag))   // must have every chosen tag
+  );
 }
 
 function missingCount(recipe) {
@@ -97,36 +148,104 @@ function pickRecipe() {
   return { recipe, note };
 }
 
-// ---- Showing the result --------------------------------------------------
-function showRecipe() {
-  const { recipe, note } = pickRecipe();
-  resultBox.classList.remove("hidden");
-
-  if (!recipe) {
-    resultBox.innerHTML = `<p class="note">No recipes fit that time. Try giving yourself a little longer.</p>`;
-    return;
-  }
-
+// ---- Showing a recipe ----------------------------------------------------
+// Builds the recipe card inside `box`. Used both for new suggestions and
+// for opening a saved favorite. `showAgain` adds the "Try another" button.
+function renderRecipe(box, recipe, note, showAgain) {
   const ingredientItems = recipe.ingredients.map(i => {
     const cls = myIngredients.length === 0 ? "" : (userHas(i) ? "have" : "missing");
     return `<li class="${cls}">${i}</li>`;
   }).join("");
 
   const stepItems = recipe.steps.map(s => `<li>${s}</li>`).join("");
+  const isFav = favorites.includes(recipe.id);
 
-  resultBox.innerHTML = `
+  box.classList.remove("hidden");
+  box.innerHTML = `
     <h2>${recipe.name}</h2>
-    <p class="meta">⏱ ${recipe.minutes} minutes</p>
+    <p class="meta">⏱ ${recipe.minutes} minutes${recipe.tags.map(t => `<span class="badge">${t}</span>`).join("")}</p>
     ${note ? `<p class="note">${note}</p>` : ""}
     <h3>Ingredients</h3>
     <ul class="ing-list">${ingredientItems}</ul>
     <h3>Steps</h3>
     <ol class="steps">${stepItems}</ol>
     <div class="actions">
-      <button id="again" class="secondary">🎲 Try another</button>
+      ${showAgain ? `<button class="secondary again">🎲 Try another</button>` : ""}
+      <button class="secondary save ${isFav ? "saved" : ""}">${isFav ? "❤️ Saved" : "♡ Save"}</button>
     </div>
   `;
-  document.getElementById("again").addEventListener("click", showRecipe);
+  if (showAgain) box.querySelector(".again").addEventListener("click", showRecipe);
+  box.querySelector(".save").addEventListener("click", () => {
+    toggleFavorite(recipe.id);
+    renderRecipe(box, recipe, note, showAgain); // redraw so the heart updates
+  });
+}
+
+function showRecipe() {
+  const { recipe, note } = pickRecipe();
+  if (!recipe) {
+    resultBox.classList.remove("hidden");
+    resultBox.innerHTML = `<p class="note">No recipes fit that time and your dietary settings. Try giving yourself a little longer.</p>`;
+    return;
+  }
+  renderRecipe(resultBox, recipe, note, true);
+}
+
+// ---- Favorites -----------------------------------------------------------
+function toggleFavorite(id) {
+  if (favorites.includes(id)) {
+    favorites = favorites.filter(f => f !== id);
+  } else {
+    favorites.push(id);
+  }
+  saveFavorites();
+  updateFavCount();
+
+// Show the saved settings in the checkboxes, and save whenever they change.
+optVegetarian.checked = settings.vegetarian;
+optDairyFree.checked = settings["dairy-free"];
+optVegetarian.addEventListener("change", () => {
+  settings.vegetarian = optVegetarian.checked; saveSettings(); shownIds = [];
+});
+optDairyFree.addEventListener("change", () => {
+  settings["dairy-free"] = optDairyFree.checked; saveSettings(); shownIds = [];
+});
+}
+
+function updateFavCount() {
+  favCount.textContent = favorites.length;
+}
+
+function renderFavorites() {
+  favsList.innerHTML = "";
+  favDetail.classList.add("hidden");
+  const saved = favorites.map(id => RECIPES.find(r => r.id === id)).filter(Boolean);
+  favsEmpty.classList.toggle("hidden", saved.length > 0);
+
+  saved.forEach(recipe => {
+    const li = document.createElement("li");
+    li.className = "fav-item";
+    li.innerHTML = `
+      <button class="open" type="button">${recipe.name} <span class="meta">· ${recipe.minutes} min</span></button>
+      <button class="remove" type="button" aria-label="Remove ${recipe.name} from favorites">✕</button>
+    `;
+    li.querySelector(".open").addEventListener("click", () => renderRecipe(favDetail, recipe, "", false));
+    li.querySelector(".remove").addEventListener("click", () => {
+      toggleFavorite(recipe.id);
+      renderFavorites();
+    });
+    favsList.appendChild(li);
+  });
+}
+
+// Switch between the "Find a recipe" screen and the "Favorites" screen.
+function showView(name) {
+  const favs = name === "favs";
+  cookView.classList.toggle("hidden", favs);
+  favsView.classList.toggle("hidden", !favs);
+  navCook.classList.toggle("active", !favs);
+  navFavs.classList.toggle("active", favs);
+  if (favs) renderFavorites();
 }
 
 // ---- Wire up events ------------------------------------------------------
@@ -139,3 +258,16 @@ ingredientForm.addEventListener("submit", event => {
 
 timeSelect.addEventListener("change", () => { shownIds = []; });
 pickButton.addEventListener("click", showRecipe);
+navCook.addEventListener("click", () => showView("cook"));
+navFavs.addEventListener("click", () => showView("favs"));
+updateFavCount();
+
+// Show the saved settings in the checkboxes, and save whenever they change.
+optVegetarian.checked = settings.vegetarian;
+optDairyFree.checked = settings["dairy-free"];
+optVegetarian.addEventListener("change", () => {
+  settings.vegetarian = optVegetarian.checked; saveSettings(); shownIds = [];
+});
+optDairyFree.addEventListener("change", () => {
+  settings["dairy-free"] = optDairyFree.checked; saveSettings(); shownIds = [];
+});

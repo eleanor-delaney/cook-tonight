@@ -11,9 +11,14 @@
   <header class="top">
     <h1>🍳 What Should We Cook Tonight?</h1>
     <p class="tagline">Tell me what you have and how long you've got. I'll pick dinner.</p>
+    <nav class="tabs">
+      <button id="nav-cook" class="tab active" type="button">🎲 Find a recipe</button>
+      <button id="nav-favs" class="tab" type="button">❤️ Favorites (<span id="fav-count">0</span>)</button>
+    </nav>
   </header>
 
   <main>
+    <div id="cook-view">
     <section class="panel" aria-labelledby="inputs-title">
       <h2 id="inputs-title" class="visually-hidden">Your kitchen</h2>
 
@@ -32,10 +37,25 @@
       </form>
       <ul id="chips" class="chips" aria-live="polite"></ul>
 
+      <details id="settings" class="settings">
+        <summary>⚙️ Settings: dietary needs</summary>
+        <label class="check"><input type="checkbox" id="opt-vegetarian"> Vegetarian (no meat or fish)</label>
+        <label class="check"><input type="checkbox" id="opt-dairy-free"> Dairy-free</label>
+        <p class="hint">Your choices are remembered on this device.</p>
+      </details>
+
       <button id="pick" class="primary">What should we cook?</button>
     </section>
 
     <section id="result" class="panel result hidden" aria-live="polite"></section>
+    </div>
+
+    <section id="favs-view" class="hidden" aria-labelledby="favs-title">
+      <h2 id="favs-title">Your favorite recipes</h2>
+      <p id="favs-empty" class="note">No favorites yet. Tap ♡ Save on a recipe to keep it here.</p>
+      <ul id="favs-list" class="favs-list"></ul>
+      <section id="fav-detail" class="panel result hidden" aria-live="polite"></section>
+    </section>
   </main>
 
   <script src="recipes.js"></script>
