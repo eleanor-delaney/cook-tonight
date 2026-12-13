@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Should We Cook Tonight?</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍳</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>🍳 What Should We Cook Tonight?</h1>
+    <p class="tagline">Tell me what you have and how long you've got. I'll pick dinner.</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="inputs-title">
+      <h2 id="inputs-title" class="visually-hidden">Your kitchen</h2>
+
+      <label for="time">How much time do you have?</label>
+      <select id="time">
+        <option value="15">15 minutes</option>
+        <option value="30" selected>30 minutes</option>
+        <option value="45">45 minutes</option>
+        <option value="999">An hour or more</option>
+      </select>
+
+
+      <button id="pick" class="primary">What should we cook?</button>
+    </section>
+
+    <section id="result" class="panel result hidden" aria-live="polite"></section>
+  </main>
+
+  <footer class="foot">Salt, pepper and cooking oil are assumed. Made for CS 191.</footer>
+
+  <script src="recipes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
